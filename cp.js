@@ -1,123 +1,196 @@
 /*
-	   Description:  Developed by William Meacham, and David Lippman.
-	                 This is an Open Educational Resource (OER) designed to help students understand the fundamental concepts of mathematics.
-					 For more information, contact William.Meacham@Scottsdalecc.edu  
-	                 Copyright 2017: NonCommercial ShareAlike - International 4.0 - 
-*/
-function isMobile() {
-	
-	var index = navigator.appVersion.indexOf("Mobile");
-	return (index > -1);
-}
-function updateCY() {
-   document.getElementById('CY').value = document.getElementById('PY').value;
-}
-function updatePY() {
-    document.getElementById('PY').value = document.getElementById('CY').value;
-}
-$(document).ready(function () {
-     $(".numberinput").forceNumeric();
- });
-/*$(document).ready( function() {
-    if (!isMobile()) {
-        $(".numberinput").click( function( event_details ) {
-            $(this).select();
+ * Description:  Originally developed by William Meacham and David Lippman.
+ *               This is an Open Educational Resource (OER) designed to help students
+ *               understand the fundamental concepts of mathematics.
+ *               Copyright 2017: NonCommercial ShareAlike - International 4.0
+ */
+
+(function (globalScope) {
+    "use strict";
+
+    var MAX_N = 10000;
+
+    function parseNonNegativeInt(raw) {
+        var s = String(raw == null ? "" : raw).trim().replace(/[\u2212\u2013\u2014]/g, "-");
+        if (s === "") {
+            return { ok: false, error: "cannot be empty." };
+        }
+        if (/^-/.test(s)) {
+            return { ok: false, error: "must be 0 or greater." };
+        }
+        if (s.indexOf(",") !== -1) {
+            if (/^\d{1,3}(,\d{3})+$/.test(s)) {
+                s = s.replace(/,/g, "");
+            } else {
+                return { ok: false, error: "contains an invalid comma." };
+            }
+        }
+        if (!/^\d+$/.test(s)) {
+            return { ok: false, error: "must be a whole number (non-negative integer)." };
+        }
+        var n = Number(s);
+        if (!Number.isSafeInteger(n) || n > MAX_N) {
+            return { ok: false, error: "must be " + MAX_N.toLocaleString("en-US") + " or less." };
+        }
+        return { ok: true, value: n };
+    }
+
+    function factorialBigInt(n) {
+        var res = 1n;
+        for (var i = 2; i <= n; i++) {
+            res *= BigInt(i);
+        }
+        return res;
+    }
+
+    function permBigInt(n, r) {
+        var res = 1n;
+        for (var i = n - r + 1; i <= n; i++) {
+            res *= BigInt(i);
+        }
+        return res;
+    }
+
+    function combBigInt(n, r) {
+        var k = Math.min(r, n - r);
+        var res = 1n;
+        for (var i = 1; i <= k; i++) {
+            res = (res * BigInt(n - k + i)) / BigInt(i);
+        }
+        return res;
+    }
+
+    function formatBigInt(val) {
+        var s = val.toString();
+        if (s.length <= 20) {
+            return s.replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+        }
+        var exp = s.length - 1;
+        var head = Number(s.slice(0, 10));
+        if (Number(s[10]) >= 5) {
+            head += 1;
+            if (head === 10000000000) {
+                head = 1000000000;
+                exp += 1;
+            }
+        }
+        var headStr = String(head);
+        var mantissa = (headStr[0] + "." + headStr.slice(1)).replace(/\.?0+$/, "");
+        return mantissa + "e+" + exp;
+    }
+
+    function setStatus(message, kind) {
+        var el = document.getElementById("Status");
+        if (!el) {
+            return;
+        }
+        el.className = "status-box" + (kind ? " status-" + kind : "");
+        el.textContent = message;
+    }
+
+    function clearOutputs() {
+        ["NFact", "Perm", "Comb"].forEach(function (id) {
+            var el = document.getElementById(id);
+            if (el) {
+                el.value = "";
+            }
         });
     }
-});
-*/
-// forceNumeric() plug-in implementation
-jQuery.fn.forceNumeric = function () {
 
-    return this.each(function () {
-        $(this).keydown(function (e) {
-            var key = e.which || e.keyCode;
-            if (!e.shiftKey && !e.altKey && !e.ctrlKey &&
-            // numbers   
-                key >= 48 && key <= 57 ||
-            // Numeric keypad
-                key >= 96 && key <= 105 ||
-            // comma, period and minus, . on keypad
-               key === 190 || key === 188 || key === 109 || key === 110 ||
-            // Backspace and Tab and Enter
-               key === 8 || key === 9 || key === 13 || key === 189 || 173 ||
-            // Home and End
-               key === 35 || key === 36 ||
-            // left and right arrows
-               key === 37 || key === 39 ||
-            // Del and Ins
-               key === 46 || key === 45)
-                return true;
+    function reportError(fieldId, message) {
+        clearOutputs();
+        setStatus("Error: " + message, "error");
+        var el = document.getElementById(fieldId);
+        if (el) {
+            el.setAttribute("aria-invalid", "true");
+            el.focus();
+        }
+    }
 
+    function PC() {
+        var nEl = document.getElementById("N");
+        var rEl = document.getElementById("R");
+        if (!nEl || !rEl) {
             return false;
+        }
+        nEl.removeAttribute("aria-invalid");
+        rEl.removeAttribute("aria-invalid");
+
+        var nParsed = parseNonNegativeInt(nEl.value);
+        if (!nParsed.ok) {
+            reportError("N", "n (Total items) " + nParsed.error);
+            return false;
+        }
+        var rParsed = parseNonNegativeInt(rEl.value);
+        if (!rParsed.ok) {
+            reportError("R", "r (Selected items) " + rParsed.error);
+            return false;
+        }
+
+        var n = nParsed.value;
+        var r = rParsed.value;
+        if (r > n) {
+            reportError("R", "r must be less than or equal to n (n ≥ r).");
+            return false;
+        }
+
+        var nFactStr = formatBigInt(factorialBigInt(n));
+        var permStr = formatBigInt(permBigInt(n, r));
+        var combStr = formatBigInt(combBigInt(n, r));
+
+        document.getElementById("NFact").value = nFactStr;
+        document.getElementById("Perm").value = permStr;
+        document.getElementById("Comb").value = combStr;
+        setStatus("Solved for n = " + n + ", r = " + r + ": n! = " + nFactStr + ", nPr = " + permStr + ", nCr = " + combStr, "success");
+        return true;
+    }
+
+    function resetCP() {
+        document.getElementById("N").value = "0";
+        document.getElementById("R").value = "0";
+        document.getElementById("N").removeAttribute("aria-invalid");
+        document.getElementById("R").removeAttribute("aria-invalid");
+        clearOutputs();
+        setStatus("All fields reset. Enter n and r and select Solve.", "");
+    }
+
+    function init() {
+        if (typeof document === "undefined") {
+            return;
+        }
+        ["N", "R"].forEach(function (id) {
+            var el = document.getElementById(id);
+            if (el) {
+                el.addEventListener("input", function () {
+                    el.removeAttribute("aria-invalid");
+                });
+            }
         });
-    });
-};
-function validateInput() {
-    var results = false;
-	var n = document.getElementById('N').value;
-	var r = document.getElementById('R').value;
-	document.getElementById('NFact').value = "";
-    document.getElementById('Perm').value = "";
-    document.getElementById('Comb').value = "";
-    if (isNaN(n)) {
-        document.getElementById('Status').value = "n: is not a valid entry.";
-        document.getElementById('N').focus();
-    } else if (isNaN(r)) {
-        document.getElementById('Status').value = "r: is not a valid entry.";
-        document.getElementById('R').focus();
-    } else if (!(Number.isInteger(parseFloat(n)) && 
-	             Number.isInteger(parseFloat(r)))) {
-        document.getElementById('Status').value = "both n and r must be integers";
-        document.getElementById('N').focus(); 
-    } else {
-        document.getElementById('Status').value = "Enter n and r and click solve.       (Given n and r are integers greater than zero and n >= r)";
-        results = true;
+        var solveBtn = document.getElementById("PCSubmit");
+        if (solveBtn) {
+            solveBtn.addEventListener("click", PC);
+        }
+        var resetBtn = document.getElementById("resetBtn");
+        if (resetBtn) {
+            resetBtn.addEventListener("click", resetCP);
+        }
+        var form = document.getElementById("cpForm");
+        if (form) {
+            form.addEventListener("submit", function (e) {
+                e.preventDefault();
+                PC();
+            });
+        }
     }
-    return results;
-}
 
-function PC() {
-    var n,r,C = 0,P = 0,nFact;
-    if (validateInput()) {
-        n = parseInt(document.getElementById('N').value);
-        r = parseInt(document.getElementById('R').value);        
-		if (n == 0 && r >= 0) {
-			P = 0;
-			C = 0;
-			nFact = 1;
-		} else if ( r > n ) { // Invalid Entry
-		    document.getElementById('Status').value = "n must be greater than  r";
-            document.getElementById('N').focus();
-			return;
-		} else {
-			nFact = factorial(n);
-			nFact = Math.round(nFact);
-			if (r == 0) {
-				P = 1;
-				C = 1;
-			} else {
-				P = factorial(n)/factorial(n-r);
-				P = Math.round(P);
-				C = factorial(n)/(factorial(r)*factorial(n-r));
-				C = Math.round(C);
-			}
-		}
-		if (n > 20) 
-			document.getElementById('NFact').value = nFact.toPrecision(9);
-		else
-			document.getElementById('NFact').value = formatNumber(nFact);			
-        document.getElementById('Perm').value = formatNumber(P);
-		document.getElementById('Comb').value = formatNumber(C);
+    if (typeof document !== "undefined") {
+        if (document.readyState === "loading") {
+            document.addEventListener("DOMContentLoaded", init);
+        } else {
+            init();
+        }
     }
-}
 
-function factorial(n) {
-  return (n != 0) ? n * factorial(n - 1) : 1;
-}
-
-function formatNumber(num) {
-  return num.toString().replace(/(\d)(?=(\d{3})+(?!\d))/g, '$1,')
-}
-
-	
+    globalScope.PC = PC;
+    globalScope.resetCP = resetCP;
+})(typeof window !== "undefined" ? window : globalThis);

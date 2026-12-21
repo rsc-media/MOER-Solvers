@@ -1,3 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Factorial, Combination, and Permutation Calculator</title>
+    <script src="cp.js" defer></script>
+    <style>
+        *, *::before, *::after { box-sizing: border-box; }
+        body {
+            margin: 0;
+            padding: 1rem;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.5;
+            color: #0f172a;
+            background: #f8fafc;
+        }
+        main {
+            max-width: 38rem;
+            margin: 0 auto;
+            padding: 1.25rem;
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 0.5rem;
+        }
+        h1 { margin: 0 0 0.25rem; font-size: 1.4rem; }
+        .intro { margin: 0 0 1rem; color: #475569; font-size: 0.95rem; }
+        .status-box {
+            margin: 0 0 1rem;
+            padding: 0.75rem 1rem;
+            border: 1px solid #3b82f6;
+            border-radius: 0.375rem;
+            background: #eff6ff;
+            color: #1e3a8a;
+            font-weight: 600;
+            word-break: break-word;
+        }
+        .status-box.status-success { border-color: #16a34a; background: #f0fdf4; color: #166534; }
+        .status-box.status-error { border-color: #dc2626; background: #fef2f2; color: #991b1b; }
+        .field { padding: 0.65rem 0; border-bottom: 1px solid #e2e8f0; }
+        .field:last-of-type { border-bottom: none; }
+        .field-line label {
+            display: inline-block;
+            width: 13rem;
+            max-width: 100%;
+            margin-right: 0.5rem;
+            font-weight: 700;
+            vertical-align: middle;
+        }
+        .field-line input {
+            display: inline-block;
+            width: calc(100% - 14rem);
+            min-width: 11rem;
+            min-height: 2.75rem;
+            padding: 0.45rem 0.65rem;
+            font-size: 1rem;
+            font-family: inherit;
+            color: #0f172a;
+            background: #ffffff;
+            border: 1.5px solid #64748b;
+            border-radius: 0.375rem;
+            vertical-align: middle;
+        }
+        .field-line input[readonly] { background: #f1f5f9; }
+        .field-line input[aria-invalid="true"] { border-color: #dc2626; background: #fef2f2; }
+        .hint { margin: 0.25rem 0 0; font-size: 0.85rem; color: #475569; }
+        .actions { margin-top: 1rem; }
+        button {
+            min-height: 2.75rem;
+            padding: 0.5rem 1rem;
+            margin: 0.25rem 0.5rem 0.25rem 0;
+            font-size: 0.95rem;
+            font-weight: 600;
+            font-family: inherit;
+            color: #ffffff;
+            background: #1d4ed8;
+            border: 1.5px solid #1d4ed8;
+            border-radius: 0.375rem;
+            cursor: pointer;
+        }
+        button:hover { background: #1e40af; border-color: #1e40af; }
+        button.secondary { color: #0f172a; background: #f8fafc; border-color: #64748b; }
+        button.secondary:hover { background: #e2e8f0; }
+        input:focus-visible, button:focus-visible { outline: 3px solid #1d4ed8; outline-offset: 2px; }
+        @media (max-width: 540px) {
+            .field-line label { width: 100%; margin: 0 0 0.25rem; }
+            .field-line input { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+    <main>
+        <h1>Factorial, Combination, and Permutation Calculator</h1>
+        <p class="intro">Enter non-negative whole numbers n and r (with n ≥ r), then select Solve.</p>
 
-<!-- saved from url=(0057)https://oervm.s3-us-west-2.amazonaws.com/tvm/indexCP.html -->
-<html><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><meta name="color-scheme" content="light dark"></head><body><div class="line-gutter-backdrop"></div><form autocomplete="off"><label class="line-wrap-control">Line wrap<input type="checkbox" aria-label="Line wrap"></label></form><div class="source-container"><table><tbody><tr><td class="line-number" value="1"></td><td class="line-content"><span class="html-doctype">&lt;!DOCTYPE html&gt;</span></td></tr><tr><td class="line-number" value="2"></td><td class="line-content"><span class="html-comment">&lt;!---</span></td></tr><tr><td class="line-number" value="3"></td><td class="line-content"><span class="html-comment">	   Description:  Developed by William Meacham, and David Lippman.</span></td></tr><tr><td class="line-number" value="4"></td><td class="line-content"><span class="html-comment">	                 This is an Open Educational Resource (OER) designed to help students understand the fundamental concepts of mathematics.</span></td></tr><tr><td class="line-number" value="5"></td><td class="line-content"><span class="html-comment">					 For more information, contact William.Meacham@Scottsdalecc.edu  </span></td></tr><tr><td class="line-number" value="6"></td><td class="line-content"><span class="html-comment">	                 Copyright 2017: NonCommercial ShareAlike - International 4.0 - </span></td></tr><tr><td class="line-number" value="7"></td><td class="line-content"><span class="html-comment">--&gt;</span></td></tr><tr><td class="line-number" value="8"></td><td class="line-content"><span class="html-tag">&lt;html&gt;</span></td></tr><tr><td class="line-number" value="9"></td><td class="line-content">    <span class="html-tag">&lt;head&gt;</span></td></tr><tr><td class="line-number" value="10"></td><td class="line-content">        <span class="html-tag">&lt;title&gt;</span>Factorial, Combination, and Permutation Calculator<span class="html-tag">&lt;/title&gt;</span></td></tr><tr><td class="line-number" value="11"></td><td class="line-content">        <span class="html-tag">&lt;meta <span class="html-attribute-name">charset</span>="<span class="html-attribute-value">UTF-8</span>"&gt;</span></td></tr><tr><td class="line-number" value="12"></td><td class="line-content">        <span class="html-tag">&lt;meta <span class="html-attribute-name">name</span>="<span class="html-attribute-value">viewport</span>" <span class="html-attribute-name">content</span>="<span class="html-attribute-value">width=device-width</span>"&gt;</span></td></tr><tr><td class="line-number" value="13"></td><td class="line-content">        <span class="html-tag">&lt;script <span class="html-attribute-name">type</span>="<span class="html-attribute-value">text/javascript</span>" <span class="html-attribute-name">src</span>="<a class="html-attribute-value html-resource-link" target="_blank" href="https://oervm.s3-us-west-2.amazonaws.com/tvm/js/libs/jquery/jquery.js" rel="noreferrer noopener">js/libs/jquery/jquery.js</a>"&gt;</span><span class="html-tag">&lt;/script&gt;</span></td></tr><tr><td class="line-number" value="14"></td><td class="line-content">        <span class="html-tag">&lt;script <span class="html-attribute-name">type</span>="<span class="html-attribute-value">text/javascript</span>" <span class="html-attribute-name">src</span>="<a class="html-attribute-value html-resource-link" target="_blank" href="https://oervm.s3-us-west-2.amazonaws.com/tvm/js/libs/cp.js" rel="noreferrer noopener">js/libs/cp.js</a>"&gt;</span><span class="html-tag">&lt;/script&gt;</span></td></tr><tr><td class="line-number" value="15"></td><td class="line-content">        <span class="html-tag">&lt;style <span class="html-attribute-name">type</span>="<span class="html-attribute-value">text/css</span>"&gt;</span></td></tr><tr><td class="line-number" value="16"></td><td class="line-content">            input[type="submit"]{</td></tr><tr><td class="line-number" value="17"></td><td class="line-content">                position:absolute;</td></tr><tr><td class="line-number" value="18"></td><td class="line-content">                left:100px;</td></tr><tr><td class="line-number" value="19"></td><td class="line-content">                border: 1px solid;</td></tr><tr><td class="line-number" value="20"></td><td class="line-content">            }</td></tr><tr><td class="line-number" value="21"></td><td class="line-content">            input.numberinput{</td></tr><tr><td class="line-number" value="22"></td><td class="line-content">                position:absolute;</td></tr><tr><td class="line-number" value="23"></td><td class="line-content">                left:80px;</td></tr><tr><td class="line-number" value="24"></td><td class="line-content">                border: 1px solid;</td></tr><tr><td class="line-number" value="25"></td><td class="line-content">                padding-left:5px;</td></tr><tr><td class="line-number" value="26"></td><td class="line-content">                </td></tr><tr><td class="line-number" value="27"></td><td class="line-content">            }</td></tr><tr><td class="line-number" value="28"></td><td class="line-content">            input.statusbox{</td></tr><tr><td class="line-number" value="29"></td><td class="line-content">                position:absolute;</td></tr><tr><td class="line-number" value="30"></td><td class="line-content">                left:80px;</td></tr><tr><td class="line-number" value="31"></td><td class="line-content">                border: 0px;</td></tr><tr><td class="line-number" value="32"></td><td class="line-content">            }</td></tr><tr><td class="line-number" value="33"></td><td class="line-content"><br></td></tr><tr><td class="line-number" value="34"></td><td class="line-content">            select {</td></tr><tr><td class="line-number" value="35"></td><td class="line-content">                position:absolute;</td></tr><tr><td class="line-number" value="36"></td><td class="line-content">                left:80px;</td></tr><tr><td class="line-number" value="37"></td><td class="line-content">                border: 1px solid;</td></tr><tr><td class="line-number" value="38"></td><td class="line-content">            }</td></tr><tr><td class="line-number" value="39"></td><td class="line-content">            textarea {</td></tr><tr><td class="line-number" value="40"></td><td class="line-content">                resize:none;</td></tr><tr><td class="line-number" value="41"></td><td class="line-content">            }</td></tr><tr><td class="line-number" value="42"></td><td class="line-content">        <span class="html-tag">&lt;/style&gt;</span></td></tr><tr><td class="line-number" value="43"></td><td class="line-content"> </td></tr><tr><td class="line-number" value="44"></td><td class="line-content">    <span class="html-tag">&lt;/head&gt;</span></td></tr><tr><td class="line-number" value="45"></td><td class="line-content">    <span class="html-tag">&lt;body&gt;</span></td></tr><tr><td class="line-number" value="46"></td><td class="line-content">        <span class="html-tag">&lt;div <span class="html-attribute-name">style</span>="<span class="html-attribute-value">font-weight:bold</span>"&gt;</span></td></tr><tr><td class="line-number" value="47"></td><td class="line-content">            Factorial, Combination, and Permutation Calculator<span class="html-tag">&lt;br&gt;</span></td></tr><tr><td class="line-number" value="48"></td><td class="line-content">            <span class="html-tag">&lt;textarea <span class="html-attribute-name">disabled</span>  <span class="html-attribute-name">name</span>="<span class="html-attribute-value">Status</span>" <span class="html-attribute-name">id</span>="<span class="html-attribute-value">Status</span>" <span class="html-attribute-name">class</span>="<span class="html-attribute-value">statusbox</span>" <span class="html-attribute-name">cols</span>="<span class="html-attribute-value">31</span>" <span class="html-attribute-name">rows</span>="<span class="html-attribute-value">3</span>" <span class="html-attribute-name">wrap</span>="<span class="html-attribute-value">hard</span>" </span></td></tr><tr><td class="line-number" value="49"></td><td class="line-content"><span class="html-tag">			  <span class="html-attribute-name">style</span>="<span class="html-attribute-value">color:blue;text-align:left</span>"&gt;</span>Enter n and r and click solve.       (Given n and r are integers greater than zero and n &gt;= r)<span class="html-tag">&lt;/textarea&gt;</span></td></tr><tr><td class="line-number" value="50"></td><td class="line-content">            <span class="html-tag">&lt;div <span class="html-attribute-name">style</span>="<span class="html-attribute-value">height:25px</span>"&gt;</span></td></tr><tr><td class="line-number" value="51"></td><td class="line-content">            n = <span class="html-tag">&lt;input <span class="html-attribute-name">type</span>="<span class="html-attribute-value">text</span>" <span class="html-attribute-name">name</span>="<span class="html-attribute-value">N</span>" <span class="html-attribute-name">id</span>="<span class="html-attribute-value">N</span>"  <span class="html-attribute-name">value</span>="<span class="html-attribute-value">0</span>" <span class="html-attribute-name">class</span>="<span class="html-attribute-value">numberinput</span>"&gt;</span><span class="html-tag">&lt;br&gt;</span></td></tr><tr><td class="line-number" value="52"></td><td class="line-content">            <span class="html-tag">&lt;/div&gt;</span></td></tr><tr><td class="line-number" value="53"></td><td class="line-content">            <span class="html-tag">&lt;div <span class="html-attribute-name">style</span>="<span class="html-attribute-value">height:25px</span>"&gt;</span></td></tr><tr><td class="line-number" value="54"></td><td class="line-content">            r = <span class="html-tag">&lt;input <span class="html-attribute-name">type</span>="<span class="html-attribute-value">text</span>" <span class="html-attribute-name">name</span>="<span class="html-attribute-value">R</span>" <span class="html-attribute-name">id</span>="<span class="html-attribute-value">R</span>"  <span class="html-attribute-name">value</span>="<span class="html-attribute-value">0</span>" <span class="html-attribute-name">class</span>="<span class="html-attribute-value">numberinput</span>"&gt;</span><span class="html-tag">&lt;br&gt;</span></td></tr><tr><td class="line-number" value="55"></td><td class="line-content">            <span class="html-tag">&lt;/div&gt;</span></td></tr><tr><td class="line-number" value="56"></td><td class="line-content">            <span class="html-tag">&lt;div <span class="html-attribute-name">style</span>="<span class="html-attribute-value">height:25px</span>"&gt;</span></td></tr><tr><td class="line-number" value="57"></td><td class="line-content">            n! = <span class="html-tag">&lt;input <span class="html-attribute-name">type</span>="<span class="html-attribute-value">text</span>" <span class="html-attribute-name">disabled</span> <span class="html-attribute-name">readonly</span> <span class="html-attribute-name">name</span>="<span class="html-attribute-value">NFact</span>" <span class="html-attribute-name">id</span>="<span class="html-attribute-value">NFact</span>"  <span class="html-attribute-name">value</span>="" <span class="html-attribute-name">class</span>="<span class="html-attribute-value">numberinput</span>"&gt;</span><span class="html-tag">&lt;br&gt;</span>			 </td></tr><tr><td class="line-number" value="58"></td><td class="line-content">			<span class="html-tag">&lt;/div&gt;</span></td></tr><tr><td class="line-number" value="59"></td><td class="line-content">            <span class="html-tag">&lt;div <span class="html-attribute-name">style</span>="<span class="html-attribute-value">height:25px</span>"&gt;</span></td></tr><tr><td class="line-number" value="60"></td><td class="line-content">            nPr = <span class="html-tag">&lt;input <span class="html-attribute-name">type</span>="<span class="html-attribute-value">text</span>" <span class="html-attribute-name">disabled</span> <span class="html-attribute-name">readonly</span> <span class="html-attribute-name">name</span>="<span class="html-attribute-value">Perm</span>" <span class="html-attribute-name">id</span>="<span class="html-attribute-value">Perm</span>"  <span class="html-attribute-name">value</span>="" <span class="html-attribute-name">class</span>="<span class="html-attribute-value">numberinput</span>"&gt;</span><span class="html-tag">&lt;br&gt;</span></td></tr><tr><td class="line-number" value="61"></td><td class="line-content">            <span class="html-tag">&lt;/div&gt;</span></td></tr><tr><td class="line-number" value="62"></td><td class="line-content">            <span class="html-tag">&lt;div <span class="html-attribute-name">style</span>="<span class="html-attribute-value">height:25px</span>"&gt;</span></td></tr><tr><td class="line-number" value="63"></td><td class="line-content">            nCr = <span class="html-tag">&lt;input <span class="html-attribute-name">readonly</span> <span class="html-attribute-name">disabled</span> <span class="html-attribute-name">type</span>="<span class="html-attribute-value">text</span>" <span class="html-attribute-name">name</span>="<span class="html-attribute-value">Comb</span>" <span class="html-attribute-name">id</span>="<span class="html-attribute-value">Comb</span>"  <span class="html-attribute-name">value</span>="" <span class="html-attribute-name">class</span>="<span class="html-attribute-value">numberinput</span>"&gt;</span><span class="html-tag">&lt;br&gt;</span></td></tr><tr><td class="line-number" value="64"></td><td class="line-content">            <span class="html-tag">&lt;/div&gt;</span></td></tr><tr><td class="line-number" value="65"></td><td class="line-content">			<span class="html-tag">&lt;div <span class="html-attribute-name">style</span>="<span class="html-attribute-value">height:25px</span>"&gt;</span></td></tr><tr><td class="line-number" value="66"></td><td class="line-content">            <span class="html-tag">&lt;input <span class="html-attribute-name">type</span>="<span class="html-attribute-value">submit</span>" <span class="html-attribute-name">name</span>="<span class="html-attribute-value">PCSubmit</span>" <span class="html-attribute-name">value</span>="<span class="html-attribute-value">Solve</span>" <span class="html-attribute-name">onclick</span>="<span class="html-attribute-value">PC()</span>"&gt;</span><span class="html-tag">&lt;br&gt;</span></td></tr><tr><td class="line-number" value="67"></td><td class="line-content">            <span class="html-tag">&lt;/div&gt;</span>	</td></tr><tr><td class="line-number" value="68"></td><td class="line-content">        <span class="html-tag">&lt;/div&gt;</span></td></tr><tr><td class="line-number" value="69"></td><td class="line-content">    <span class="html-tag">&lt;/body&gt;</span></td></tr><tr><td class="line-number" value="70"></td><td class="line-content"><span class="html-tag">&lt;/html&gt;</span></td></tr><tr><td class="line-number" value="71"></td><td class="line-content"></td></tr></tbody></table></div></body></html>
+        <div id="Status" class="status-box" role="status" aria-live="polite" aria-atomic="true">
+            Enter n and r and select Solve.
+        </div>
+
+        <form id="cpForm" autocomplete="off" novalidate>
+            <div class="field">
+                <div class="field-line">
+                    <label for="N">n (Total items)</label>
+                    <input type="text" inputmode="numeric" name="N" id="N" value="0" aria-describedby="N-hint">
+                </div>
+                <p id="N-hint" class="hint">Whole number from 0 to 10,000.</p>
+            </div>
+
+            <div class="field">
+                <div class="field-line">
+                    <label for="R">r (Selected items)</label>
+                    <input type="text" inputmode="numeric" name="R" id="R" value="0" aria-describedby="R-hint">
+                </div>
+                <p id="R-hint" class="hint">Whole number from 0 to n.</p>
+            </div>
+
+            <div class="field">
+                <div class="field-line">
+                    <label for="NFact">n! (Factorial)</label>
+                    <input type="text" readonly name="NFact" id="NFact" value="" aria-describedby="NFact-hint">
+                </div>
+                <p id="NFact-hint" class="hint">Number of ways to arrange all n items.</p>
+            </div>
+
+            <div class="field">
+                <div class="field-line">
+                    <label for="Perm">nPr (Permutations)</label>
+                    <input type="text" readonly name="Perm" id="Perm" value="" aria-describedby="Perm-hint">
+                </div>
+                <p id="Perm-hint" class="hint">Ordered arrangements of r items chosen from n.</p>
+            </div>
+
+            <div class="field">
+                <div class="field-line">
+                    <label for="Comb">nCr (Combinations)</label>
+                    <input type="text" readonly name="Comb" id="Comb" value="" aria-describedby="Comb-hint">
+                </div>
+                <p id="Comb-hint" class="hint">Unordered selections of r items chosen from n.</p>
+            </div>
+
+            <div class="actions">
+                <button type="button" id="PCSubmit">Solve n!, nPr, and nCr</button>
+                <button type="button" id="resetBtn" class="secondary">Reset All Fields</button>
+            </div>
+        </form>
+    </main>
+</body>
+</html>
