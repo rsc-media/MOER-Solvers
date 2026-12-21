@@ -1,3 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Time Value of Money Calculator</title>
+    <script src="tvm4.js" defer></script>
+    <style>
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
 
-<!-- saved from url=(0056)https://oervm.s3-us-west-2.amazonaws.com/tvm/index4.html -->
-<html><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><meta name="color-scheme" content="light dark"></head><body><div class="line-gutter-backdrop"></div><form autocomplete="off"><label class="line-wrap-control">Line wrap<input type="checkbox" aria-label="Line wrap"></label></form><div class="source-container"><table><tbody><tr><td class="line-number" value="1"></td><td class="line-content"><span class="html-doctype">&lt;!DOCTYPE html&gt;</span></td></tr><tr><td class="line-number" value="2"></td><td class="line-content"><span class="html-tag">&lt;html&gt;</span></td></tr><tr><td class="line-number" value="3"></td><td class="line-content">    <span class="html-tag">&lt;head&gt;</span></td></tr><tr><td class="line-number" value="4"></td><td class="line-content">        <span class="html-tag">&lt;title&gt;</span>Time Value of Money Calculator<span class="html-tag">&lt;/title&gt;</span></td></tr><tr><td class="line-number" value="5"></td><td class="line-content">        <span class="html-tag">&lt;meta <span class="html-attribute-name">charset</span>="<span class="html-attribute-value">UTF-8</span>"&gt;</span></td></tr><tr><td class="line-number" value="6"></td><td class="line-content">        <span class="html-tag">&lt;meta <span class="html-attribute-name">name</span>="<span class="html-attribute-value">viewport</span>" <span class="html-attribute-name">content</span>="<span class="html-attribute-value">width=device-width</span>"&gt;</span></td></tr><tr><td class="line-number" value="7"></td><td class="line-content">        <span class="html-tag">&lt;script <span class="html-attribute-name">type</span>="<span class="html-attribute-value">text/javascript</span>" <span class="html-attribute-name">src</span>="<a class="html-attribute-value html-resource-link" target="_blank" href="https://oervm.s3-us-west-2.amazonaws.com/tvm/js/libs/jquery/jquery.js" rel="noreferrer noopener">js/libs/jquery/jquery.js</a>"&gt;</span><span class="html-tag">&lt;/script&gt;</span></td></tr><tr><td class="line-number" value="8"></td><td class="line-content">        <span class="html-tag">&lt;script <span class="html-attribute-name">type</span>="<span class="html-attribute-value">text/javascript</span>" <span class="html-attribute-name">src</span>="<a class="html-attribute-value html-resource-link" target="_blank" href="https://oervm.s3-us-west-2.amazonaws.com/tvm/js/libs/tvm4.js" rel="noreferrer noopener">js/libs/tvm4.js</a>"&gt;</span><span class="html-tag">&lt;/script&gt;</span></td></tr><tr><td class="line-number" value="9"></td><td class="line-content">        <span class="html-tag">&lt;style <span class="html-attribute-name">type</span>="<span class="html-attribute-value">text/css</span>"&gt;</span></td></tr><tr><td class="line-number" value="10"></td><td class="line-content">            input[type="submit"]{</td></tr><tr><td class="line-number" value="11"></td><td class="line-content">                position:absolute;</td></tr><tr><td class="line-number" value="12"></td><td class="line-content">                left:250px;</td></tr><tr><td class="line-number" value="13"></td><td class="line-content">                border: 1px solid;</td></tr><tr><td class="line-number" value="14"></td><td class="line-content">            }</td></tr><tr><td class="line-number" value="15"></td><td class="line-content">            input.numberinput{</td></tr><tr><td class="line-number" value="16"></td><td class="line-content">                position:absolute;</td></tr><tr><td class="line-number" value="17"></td><td class="line-content">                left:80px;</td></tr><tr><td class="line-number" value="18"></td><td class="line-content">                border: 1px solid;</td></tr><tr><td class="line-number" value="19"></td><td class="line-content">                padding-left:5px;</td></tr><tr><td class="line-number" value="20"></td><td class="line-content">                </td></tr><tr><td class="line-number" value="21"></td><td class="line-content">            }</td></tr><tr><td class="line-number" value="22"></td><td class="line-content">            input.statusbox{</td></tr><tr><td class="line-number" value="23"></td><td class="line-content">                position:absolute;</td></tr><tr><td class="line-number" value="24"></td><td class="line-content">                left:80px;</td></tr><tr><td class="line-number" value="25"></td><td class="line-content">                border: 0px;</td></tr><tr><td class="line-number" value="26"></td><td class="line-content">            }</td></tr><tr><td class="line-number" value="27"></td><td class="line-content"><br></td></tr><tr><td class="line-number" value="28"></td><td class="line-content">            select {</td></tr><tr><td class="line-number" value="29"></td><td class="line-content">                position:absolute;</td></tr><tr><td class="line-number" value="30"></td><td class="line-content">                left:80px;</td></tr><tr><td class="line-number" value="31"></td><td class="line-content">                border: 1px solid;</td></tr><tr><td class="line-number" value="32"></td><td class="line-content">            }</td></tr><tr><td class="line-number" value="33"></td><td class="line-content">            textarea {</td></tr><tr><td class="line-number" value="34"></td><td class="line-content">                resize:none;</td></tr><tr><td class="line-number" value="35"></td><td class="line-content">            }</td></tr><tr><td class="line-number" value="36"></td><td class="line-content">        <span class="html-tag">&lt;/style&gt;</span></td></tr><tr><td class="line-number" value="37"></td><td class="line-content"> </td></tr><tr><td class="line-number" value="38"></td><td class="line-content">    <span class="html-tag">&lt;/head&gt;</span></td></tr><tr><td class="line-number" value="39"></td><td class="line-content">    <span class="html-tag">&lt;body&gt;</span></td></tr><tr><td class="line-number" value="40"></td><td class="line-content">        <span class="html-tag">&lt;div <span class="html-attribute-name">style</span>="<span class="html-attribute-value">font-weight:bold</span>"&gt;</span></td></tr><tr><td class="line-number" value="41"></td><td class="line-content">            Time Value of Money Solver<span class="html-tag">&lt;br&gt;</span></td></tr><tr><td class="line-number" value="42"></td><td class="line-content">            <span class="html-tag">&lt;textarea <span class="html-attribute-name">readonly</span>  <span class="html-attribute-name">name</span>="<span class="html-attribute-value">Status</span>" <span class="html-attribute-name">id</span>="<span class="html-attribute-value">Status</span>" <span class="html-attribute-name">class</span>="<span class="html-attribute-value">statusbox</span>" <span class="html-attribute-name">cols</span>="<span class="html-attribute-value">34</span>" <span class="html-attribute-name">rows</span>="<span class="html-attribute-value">2</span>" <span class="html-attribute-name">wrap</span>="<span class="html-attribute-value">hard</span>" <span class="html-attribute-name">style</span>="<span class="html-attribute-value">color:blue;text-align:center</span>"&gt;</span>Enter the given values.<span class="html-tag">&lt;/textarea&gt;</span></td></tr><tr><td class="line-number" value="43"></td><td class="line-content">            <span class="html-tag">&lt;div <span class="html-attribute-name">style</span>="<span class="html-attribute-value">height:25px</span>"&gt;</span></td></tr><tr><td class="line-number" value="44"></td><td class="line-content">            N: = <span class="html-tag">&lt;input <span class="html-attribute-name">type</span>="<span class="html-attribute-value">text</span>" <span class="html-attribute-name">name</span>="<span class="html-attribute-value">N</span>" <span class="html-attribute-name">id</span>="<span class="html-attribute-value">N</span>" <span class="html-attribute-name">value</span>="<span class="html-attribute-value">0</span>" <span class="html-attribute-name">class</span>="<span class="html-attribute-value">numberinput</span>"&gt;</span><span class="html-tag">&lt;input <span class="html-attribute-name">type</span>="<span class="html-attribute-value">submit</span>" <span class="html-attribute-name">name</span>="<span class="html-attribute-value">NSubmit</span>" <span class="html-attribute-name">value</span>="<span class="html-attribute-value">Solve</span>"  <span class="html-attribute-name">onclick</span>="<span class="html-attribute-value">bigN()</span>"&gt;</span><span class="html-tag">&lt;br&gt;</span></td></tr><tr><td class="line-number" value="45"></td><td class="line-content">            <span class="html-tag">&lt;/div&gt;</span></td></tr><tr><td class="line-number" value="46"></td><td class="line-content">            <span class="html-tag">&lt;div <span class="html-attribute-name">style</span>="<span class="html-attribute-value">height:25px;font-size:smaller</span>" &gt;</span></td></tr><tr><td class="line-number" value="47"></td><td class="line-content">                 Number of Compounding Periods<span class="html-tag">&lt;/div&gt;</span></td></tr><tr><td class="line-number" value="48"></td><td class="line-content">            <span class="html-tag">&lt;div <span class="html-attribute-name">style</span>="<span class="html-attribute-value">height:25px</span>"&gt;</span></td></tr><tr><td class="line-number" value="49"></td><td class="line-content">            I:% = <span class="html-tag">&lt;input <span class="html-attribute-name">type</span>="<span class="html-attribute-value">text</span>" <span class="html-attribute-name">name</span>="<span class="html-attribute-value">I</span>" <span class="html-attribute-name">id</span>="<span class="html-attribute-value">I</span>"  <span class="html-attribute-name">value</span>="<span class="html-attribute-value">0</span>" <span class="html-attribute-name">class</span>="<span class="html-attribute-value">numberinput</span>"&gt;</span><span class="html-tag">&lt;input <span class="html-attribute-name">type</span>="<span class="html-attribute-value">submit</span>" <span class="html-attribute-name">name</span>="<span class="html-attribute-value">ISubmit</span>" <span class="html-attribute-name">value</span>="<span class="html-attribute-value">Solve</span>" <span class="html-attribute-name">onclick</span>="<span class="html-attribute-value">interest()</span>"&gt;</span><span class="html-tag">&lt;br&gt;</span></td></tr><tr><td class="line-number" value="50"></td><td class="line-content">            <span class="html-tag">&lt;/div&gt;</span></td></tr><tr><td class="line-number" value="51"></td><td class="line-content">            <span class="html-tag">&lt;div <span class="html-attribute-name">style</span>="<span class="html-attribute-value">height:25px;font-size:smaller</span>" &gt;</span></td></tr><tr><td class="line-number" value="52"></td><td class="line-content">                Annual Interest Rate as a Percent<span class="html-tag">&lt;/div&gt;</span></td></tr><tr><td class="line-number" value="53"></td><td class="line-content">            <span class="html-tag">&lt;div <span class="html-attribute-name">style</span>="<span class="html-attribute-value">height:25px</span>"&gt;</span></td></tr><tr><td class="line-number" value="54"></td><td class="line-content">            PV: = <span class="html-tag">&lt;input <span class="html-attribute-name">type</span>="<span class="html-attribute-value">text</span>" <span class="html-attribute-name">name</span>="<span class="html-attribute-value">PV</span>" <span class="html-attribute-name">id</span>="<span class="html-attribute-value">PV</span>"  <span class="html-attribute-name">value</span>="<span class="html-attribute-value">0</span>" <span class="html-attribute-name">class</span>="<span class="html-attribute-value">numberinput</span>"&gt;</span><span class="html-tag">&lt;input <span class="html-attribute-name">type</span>="<span class="html-attribute-value">submit</span>" <span class="html-attribute-name">name</span>="<span class="html-attribute-value">PVSubmit</span>" <span class="html-attribute-name">value</span>="<span class="html-attribute-value">Solve</span>" <span class="html-attribute-name">onclick</span>="<span class="html-attribute-value">PV()</span>"&gt;</span><span class="html-tag">&lt;br&gt;</span></td></tr><tr><td class="line-number" value="55"></td><td class="line-content">            <span class="html-tag">&lt;/div&gt;</span></td></tr><tr><td class="line-number" value="56"></td><td class="line-content">            <span class="html-tag">&lt;div <span class="html-attribute-name">style</span>="<span class="html-attribute-value">height:25px;font-size:smaller</span>" &gt;</span>Present Value<span class="html-tag">&lt;/div&gt;</span></td></tr><tr><td class="line-number" value="57"></td><td class="line-content">            <span class="html-tag">&lt;div <span class="html-attribute-name">style</span>="<span class="html-attribute-value">height:25px</span>"&gt;</span></td></tr><tr><td class="line-number" value="58"></td><td class="line-content">            PMT: = <span class="html-tag">&lt;input <span class="html-attribute-name">type</span>="<span class="html-attribute-value">text</span>" <span class="html-attribute-name">name</span>="<span class="html-attribute-value">PMT</span>" <span class="html-attribute-name">id</span>="<span class="html-attribute-value">PMT</span>"  <span class="html-attribute-name">value</span>="<span class="html-attribute-value">0</span>" <span class="html-attribute-name">class</span>="<span class="html-attribute-value">numberinput</span>"&gt;</span><span class="html-tag">&lt;input <span class="html-attribute-name">type</span>="<span class="html-attribute-value">submit</span>" <span class="html-attribute-name">name</span>="<span class="html-attribute-value">PMTSubmit</span>" <span class="html-attribute-name">value</span>="<span class="html-attribute-value">Solve</span>" <span class="html-attribute-name">onclick</span>="<span class="html-attribute-value">PMT()</span>"&gt;</span><span class="html-tag">&lt;br&gt;</span></td></tr><tr><td class="line-number" value="59"></td><td class="line-content">            <span class="html-tag">&lt;/div&gt;</span></td></tr><tr><td class="line-number" value="60"></td><td class="line-content">            <span class="html-tag">&lt;div <span class="html-attribute-name">style</span>="<span class="html-attribute-value">height:25px;font-size:smaller</span>" &gt;</span></td></tr><tr><td class="line-number" value="61"></td><td class="line-content">                Payment<span class="html-tag">&lt;/div&gt;</span></td></tr><tr><td class="line-number" value="62"></td><td class="line-content">            <span class="html-tag">&lt;div <span class="html-attribute-name">style</span>="<span class="html-attribute-value">height:25px</span>"&gt;</span></td></tr><tr><td class="line-number" value="63"></td><td class="line-content">            FV: = <span class="html-tag">&lt;input <span class="html-attribute-name">type</span>="<span class="html-attribute-value">text</span>" <span class="html-attribute-name">name</span>="<span class="html-attribute-value">FV</span>" <span class="html-attribute-name">id</span>="<span class="html-attribute-value">FV</span>"  <span class="html-attribute-name">value</span>="<span class="html-attribute-value">0</span>" <span class="html-attribute-name">class</span>="<span class="html-attribute-value">numberinput</span>"&gt;</span><span class="html-tag">&lt;input <span class="html-attribute-name">type</span>="<span class="html-attribute-value">submit</span>" <span class="html-attribute-name">name</span>="<span class="html-attribute-value">FVSubmit</span>" <span class="html-attribute-name">value</span>="<span class="html-attribute-value">Solve</span>" <span class="html-attribute-name">onclick</span>="<span class="html-attribute-value">FV()</span>"&gt;</span><span class="html-tag">&lt;br&gt;</span></td></tr><tr><td class="line-number" value="64"></td><td class="line-content">            <span class="html-tag">&lt;/div&gt;</span></td></tr><tr><td class="line-number" value="65"></td><td class="line-content">            <span class="html-tag">&lt;div <span class="html-attribute-name">style</span>="<span class="html-attribute-value">height:25px;font-size:smaller</span>" &gt;</span>Future Value<span class="html-tag">&lt;/div&gt;</span></td></tr><tr><td class="line-number" value="66"></td><td class="line-content">            <span class="html-tag">&lt;div <span class="html-attribute-name">style</span>="<span class="html-attribute-value">height:25px</span>"&gt;</span></td></tr><tr><td class="line-number" value="67"></td><td class="line-content">             P/Y: <span class="html-tag">&lt;select <span class="html-attribute-name">name</span>="<span class="html-attribute-value">PY</span>" <span class="html-attribute-name">id</span>="<span class="html-attribute-value">PY</span>"  <span class="html-attribute-name">onchange</span>="<span class="html-attribute-value">updateCY()</span>"&gt;</span></td></tr><tr><td class="line-number" value="68"></td><td class="line-content">             <span class="html-tag">&lt;option <span class="html-attribute-name">value</span>="<span class="html-attribute-value">1</span>"&gt;</span>1<span class="html-tag">&lt;/option&gt;</span></td></tr><tr><td class="line-number" value="69"></td><td class="line-content">             <span class="html-tag">&lt;option <span class="html-attribute-name">value</span>="<span class="html-attribute-value">2</span>"&gt;</span>2<span class="html-tag">&lt;/option&gt;</span></td></tr><tr><td class="line-number" value="70"></td><td class="line-content">             <span class="html-tag">&lt;option <span class="html-attribute-name">value</span>="<span class="html-attribute-value">4</span>"&gt;</span>4<span class="html-tag">&lt;/option&gt;</span></td></tr><tr><td class="line-number" value="71"></td><td class="line-content">             <span class="html-tag">&lt;option <span class="html-attribute-name">value</span>="<span class="html-attribute-value">12</span>" <span class="html-attribute-name">selected</span>&gt;</span>12<span class="html-tag">&lt;/option&gt;</span></td></tr><tr><td class="line-number" value="72"></td><td class="line-content">             <span class="html-tag">&lt;option <span class="html-attribute-name">value</span>="<span class="html-attribute-value">52</span>"&gt;</span>52<span class="html-tag">&lt;/option&gt;</span></td></tr><tr><td class="line-number" value="73"></td><td class="line-content">             <span class="html-tag">&lt;option <span class="html-attribute-name">value</span>="<span class="html-attribute-value">365</span>"&gt;</span>365<span class="html-tag">&lt;/option&gt;</span></td></tr><tr><td class="line-number" value="74"></td><td class="line-content">            <span class="html-tag">&lt;/select&gt;</span> <span class="html-tag">&lt;br&gt;</span></td></tr><tr><td class="line-number" value="75"></td><td class="line-content">            <span class="html-tag">&lt;/div&gt;</span></td></tr><tr><td class="line-number" value="76"></td><td class="line-content">            <span class="html-tag">&lt;div <span class="html-attribute-name">style</span>="<span class="html-attribute-value">height:25px;font-size:smaller</span>" &gt;</span>Payments per Year<span class="html-tag">&lt;/div&gt;</span></td></tr><tr><td class="line-number" value="77"></td><td class="line-content">            <span class="html-tag">&lt;div <span class="html-attribute-name">style</span>="<span class="html-attribute-value">height:25px</span>"&gt;</span></td></tr><tr><td class="line-number" value="78"></td><td class="line-content">            C/Y: <span class="html-tag">&lt;select <span class="html-attribute-name">name</span>="<span class="html-attribute-value">CY</span>" <span class="html-attribute-name">id</span>="<span class="html-attribute-value">CY</span>" <span class="html-attribute-name">onchange</span>="<span class="html-attribute-value">updatePY()</span>"&gt;</span></td></tr><tr><td class="line-number" value="79"></td><td class="line-content">              <span class="html-tag">&lt;option <span class="html-attribute-name">value</span>="<span class="html-attribute-value">1</span>"&gt;</span>1<span class="html-tag">&lt;/option&gt;</span></td></tr><tr><td class="line-number" value="80"></td><td class="line-content">              <span class="html-tag">&lt;option <span class="html-attribute-name">value</span>="<span class="html-attribute-value">2</span>"&gt;</span>2<span class="html-tag">&lt;/option&gt;</span></td></tr><tr><td class="line-number" value="81"></td><td class="line-content">              <span class="html-tag">&lt;option <span class="html-attribute-name">value</span>="<span class="html-attribute-value">4</span>"&gt;</span>4<span class="html-tag">&lt;/option&gt;</span></td></tr><tr><td class="line-number" value="82"></td><td class="line-content">              <span class="html-tag">&lt;option <span class="html-attribute-name">value</span>="<span class="html-attribute-value">12</span>" <span class="html-attribute-name">selected</span>&gt;</span>12<span class="html-tag">&lt;/option&gt;</span></td></tr><tr><td class="line-number" value="83"></td><td class="line-content">              <span class="html-tag">&lt;option <span class="html-attribute-name">value</span>="<span class="html-attribute-value">52</span>"&gt;</span>52<span class="html-tag">&lt;/option&gt;</span></td></tr><tr><td class="line-number" value="84"></td><td class="line-content">              <span class="html-tag">&lt;option <span class="html-attribute-name">value</span>="<span class="html-attribute-value">365</span>"&gt;</span>365<span class="html-tag">&lt;/option&gt;</span></td></tr><tr><td class="line-number" value="85"></td><td class="line-content">            <span class="html-tag">&lt;/select&gt;</span> <span class="html-tag">&lt;br&gt;</span></td></tr><tr><td class="line-number" value="86"></td><td class="line-content">            <span class="html-tag">&lt;/div&gt;</span></td></tr><tr><td class="line-number" value="87"></td><td class="line-content">            <span class="html-tag">&lt;div <span class="html-attribute-name">style</span>="<span class="html-attribute-value">height:25px;font-size:smaller</span>" &gt;</span>Compounding Periods per Year<span class="html-tag">&lt;/div&gt;</span></td></tr><tr><td class="line-number" value="88"></td><td class="line-content">            PMT: = END<span class="html-tag">&lt;br&gt;</span></td></tr><tr><td class="line-number" value="89"></td><td class="line-content">            <span class="html-tag">&lt;div <span class="html-attribute-name">style</span>="<span class="html-attribute-value">height:25px;font-size:smaller</span>" &gt;</span></td></tr><tr><td class="line-number" value="90"></td><td class="line-content">                Payments are made at the end of the period<span class="html-tag">&lt;/div&gt;</span></td></tr><tr><td class="line-number" value="91"></td><td class="line-content">        <span class="html-tag">&lt;/div&gt;</span></td></tr><tr><td class="line-number" value="92"></td><td class="line-content">    <span class="html-tag">&lt;/body&gt;</span></td></tr><tr><td class="line-number" value="93"></td><td class="line-content"><span class="html-tag">&lt;/html&gt;</span></td></tr><tr><td class="line-number" value="94"></td><td class="line-content"></td></tr></tbody></table></div></body></html>
+        :root {
+            --bg-page: #f8fafc;
+            --bg-card: #ffffff;
+            --text-primary: #0f172a;
+            --text-secondary: #475569;
+            --border-color: #64748b;
+            --border-subtle: #cbd5e1;
+            --accent: #1d4ed8;
+            --accent-hover: #1e40af;
+            --accent-text: #ffffff;
+            --status-info-bg: #eff6ff;
+            --status-info-text: #1e3a8a;
+            --status-info-border: #3b82f6;
+            --status-success-bg: #f0fdf4;
+            --status-success-text: #166534;
+            --status-success-border: #16a34a;
+            --status-error-bg: #fef2f2;
+            --status-error-text: #991b1b;
+            --status-error-border: #dc2626;
+        }
+
+        body {
+            margin: 0;
+            padding: 1rem;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.5;
+            color: var(--text-primary);
+            background-color: var(--bg-page);
+        }
+
+        .tvm-container {
+            max-width: 40rem;
+            margin: 0 auto;
+            padding: 1.25rem;
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 0.5rem;
+            box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+        }
+
+        h1 {
+            margin: 0 0 0.25rem 0;
+            font-size: 1.5rem;
+            line-height: 1.25;
+        }
+
+        .intro {
+            margin: 0 0 1rem 0;
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+
+        .status-box {
+            margin: 0 0 1rem 0;
+            padding: 0.75rem 1rem;
+            border-radius: 0.375rem;
+            border: 1px solid var(--status-info-border);
+            background-color: var(--status-info-bg);
+            color: var(--status-info-text);
+            font-weight: 600;
+            min-height: 3rem;
+            word-break: break-word;
+        }
+
+        .status-box.status-success {
+            border-color: var(--status-success-border);
+            background-color: var(--status-success-bg);
+            color: var(--status-success-text);
+        }
+
+        .status-box.status-error {
+            border-color: var(--status-error-border);
+            background-color: var(--status-error-bg);
+            color: var(--status-error-text);
+        }
+
+        .field-row {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) auto;
+            gap: 0.5rem 1rem;
+            align-items: center;
+            padding: 0.75rem 0;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .field-row:last-of-type {
+            border-bottom: none;
+        }
+
+        .label-group label {
+            display: block;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .var-symbol {
+            display: inline-block;
+            min-width: 2.75rem;
+        }
+
+        .var-name {
+            font-weight: 600;
+        }
+
+        .field-hint {
+            margin-top: 0.125rem;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+
+        .control-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            align-items: center;
+            justify-content: flex-end;
+        }
+
+        input[type="text"] {
+            width: 11rem;
+            max-width: 100%;
+            min-height: 2.75rem;
+            padding: 0.45rem 0.65rem;
+            font-size: 1rem;
+            font-family: inherit;
+            color: var(--text-primary);
+            background-color: var(--bg-card);
+            border: 1.5px solid var(--border-color);
+            border-radius: 0.375rem;
+        }
+
+        input[type="text"][aria-invalid="true"] {
+            border-color: var(--status-error-border);
+            background-color: var(--status-error-bg);
+        }
+
+        button {
+            min-height: 2.75rem;
+            min-width: 5.25rem;
+            padding: 0.45rem 0.9rem;
+            font-size: 0.95rem;
+            font-weight: 600;
+            font-family: inherit;
+            color: var(--accent-text);
+            background-color: var(--accent);
+            border: 1.5px solid var(--accent);
+            border-radius: 0.375rem;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: var(--accent-hover);
+            border-color: var(--accent-hover);
+        }
+
+        button.secondary-btn {
+            color: var(--text-primary);
+            background-color: var(--bg-page);
+            border-color: var(--border-color);
+        }
+
+        button.secondary-btn:hover {
+            background-color: var(--border-subtle);
+        }
+
+        input:focus-visible,
+        button:focus-visible {
+            outline: 3px solid var(--accent);
+            outline-offset: 2px;
+        }
+
+        .timing-fieldset {
+            margin: 1rem 0;
+            padding: 0.75rem 1rem;
+            border: 1.5px solid var(--border-subtle);
+            border-radius: 0.375rem;
+        }
+
+        .timing-fieldset legend {
+            padding: 0 0.35rem;
+            font-weight: 700;
+        }
+
+        .radio-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            margin-top: 0.25rem;
+        }
+
+        .radio-option {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            min-height: 2.25rem;
+            cursor: pointer;
+        }
+
+        .radio-option input[type="radio"] {
+            width: 1.15rem;
+            height: 1.15rem;
+            margin: 0;
+            accent-color: var(--accent);
+        }
+
+        .actions-row {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 0.75rem;
+        }
+
+        @media (max-width: 560px) {
+            body {
+                padding: 0.5rem;
+            }
+
+            .tvm-container {
+                padding: 1rem;
+            }
+
+            .field-row {
+                grid-template-columns: 1fr;
+            }
+
+            .control-group {
+                justify-content: flex-start;
+                width: 100%;
+            }
+
+            input[type="text"] {
+                flex: 1 1 9rem;
+                width: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <main class="tvm-container">
+        <h1>Time Value of Money Solver</h1>
+        <p class="intro">Enter the known values and select Solve for the unknown variable.</p>
+
+        <div id="Status" class="status-box" role="status" aria-live="polite" aria-atomic="true">
+            Enter the given values.
+        </div>
+
+        <form id="tvmForm" autocomplete="off" novalidate>
+            <div class="field-row">
+                <div class="label-group">
+                    <label for="N"><span class="var-symbol">N</span> <span class="var-name">Number of Payment Periods</span></label>
+                    <div id="N-hint" class="field-hint">Total number of payment periods (e.g., years × P/Y).</div>
+                </div>
+                <div class="control-group">
+                    <input type="text" inputmode="decimal" name="N" id="N" value="0" aria-describedby="N-hint" autocomplete="off">
+                    <button type="button" id="NSubmit" name="NSubmit" aria-label="Solve for N, Number of Payment Periods">Solve</button>
+                </div>
+            </div>
+
+            <div class="field-row">
+                <div class="label-group">
+                    <label for="I"><span class="var-symbol">I%</span> <span class="var-name">Annual Interest Rate (Percent)</span></label>
+                    <div id="I-hint" class="field-hint">Nominal annual interest rate as a percent (e.g., 6 for 6%).</div>
+                </div>
+                <div class="control-group">
+                    <input type="text" inputmode="decimal" name="I" id="I" value="0" aria-describedby="I-hint" autocomplete="off">
+                    <button type="button" id="ISubmit" name="ISubmit" aria-label="Solve for I%, Annual Interest Rate as a Percent">Solve</button>
+                </div>
+            </div>
+
+            <div class="field-row">
+                <div class="label-group">
+                    <label for="PV"><span class="var-symbol">PV</span> <span class="var-name">Present Value</span></label>
+                    <div id="PV-hint" class="field-hint">Starting value or loan amount (inflow +, outflow −).</div>
+                </div>
+                <div class="control-group">
+                    <input type="text" inputmode="decimal" name="PV" id="PV" value="0" aria-describedby="PV-hint" autocomplete="off">
+                    <button type="button" id="PVSubmit" name="PVSubmit" aria-label="Solve for PV, Present Value">Solve</button>
+                </div>
+            </div>
+
+            <div class="field-row">
+                <div class="label-group">
+                    <label for="PMT"><span class="var-symbol">PMT</span> <span class="var-name">Payment per Period</span></label>
+                    <div id="PMT-hint" class="field-hint">Periodic payment amount (inflow +, outflow −).</div>
+                </div>
+                <div class="control-group">
+                    <input type="text" inputmode="decimal" name="PMT" id="PMT" value="0" aria-describedby="PMT-hint" autocomplete="off">
+                    <button type="button" id="PMTSubmit" name="PMTSubmit" aria-label="Solve for PMT, Payment per Period">Solve</button>
+                </div>
+            </div>
+
+            <div class="field-row">
+                <div class="label-group">
+                    <label for="FV"><span class="var-symbol">FV</span> <span class="var-name">Future Value</span></label>
+                    <div id="FV-hint" class="field-hint">Ending value after N periods (inflow +, outflow −).</div>
+                </div>
+                <div class="control-group">
+                    <input type="text" inputmode="decimal" name="FV" id="FV" value="0" aria-describedby="FV-hint" autocomplete="off">
+                    <button type="button" id="FVSubmit" name="FVSubmit" aria-label="Solve for FV, Future Value">Solve</button>
+                </div>
+            </div>
+
+            <div class="field-row">
+                <div class="label-group">
+                    <label for="PY"><span class="var-symbol">P/Y</span> <span class="var-name">Payments per Year</span></label>
+                    <div id="PY-hint" class="field-hint">Positive number; changing P/Y automatically updates C/Y to match.</div>
+                </div>
+                <div class="control-group">
+                    <input type="text" inputmode="decimal" name="PY" id="PY" value="12" list="period-presets" aria-describedby="PY-hint" autocomplete="off">
+                </div>
+            </div>
+
+            <div class="field-row">
+                <div class="label-group">
+                    <label for="CY"><span class="var-symbol">C/Y</span> <span class="var-name">Compounding Periods per Year</span></label>
+                    <div id="CY-hint" class="field-hint">Positive number; can differ from P/Y (e.g., 2 for semiannual).</div>
+                </div>
+                <div class="control-group">
+                    <input type="text" inputmode="decimal" name="CY" id="CY" value="12" list="period-presets" aria-describedby="CY-hint" autocomplete="off">
+                </div>
+            </div>
+
+            <datalist id="period-presets">
+                <option value="1"></option>
+                <option value="2"></option>
+                <option value="4"></option>
+                <option value="12"></option>
+                <option value="52"></option>
+                <option value="365"></option>
+            </datalist>
+
+            <fieldset class="timing-fieldset">
+                <legend>Payment Timing (PMT Mode)</legend>
+                <div class="radio-group">
+                    <label class="radio-option" for="pmtEnd">
+                        <input type="radio" name="pmtMode" id="pmtEnd" value="END" checked>
+                        <span>END — Payments are made at the end of each period</span>
+                    </label>
+                    <label class="radio-option" for="pmtBegin">
+                        <input type="radio" name="pmtMode" id="pmtBegin" value="BEGIN">
+                        <span>BEGIN — Payments are made at the beginning of each period</span>
+                    </label>
+                </div>
+            </fieldset>
+
+            <div class="actions-row">
+                <button type="button" id="resetBtn" class="secondary-btn">Reset All Fields</button>
+            </div>
+        </form>
+    </main>
+</body>
+</html>
